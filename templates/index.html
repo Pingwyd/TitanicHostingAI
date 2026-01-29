@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Enhanced inline styles for nautical richness */
+        body {
+            position: relative;
+        }
+        
+        /* Floating bubbles effect */
+        @keyframes bubble {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        body::before {
+            content: '💧';
+            position: fixed;
+            font-size: 2em;
+            bottom: 0;
+            left: 20%;
+            animation: bubble 15s infinite ease-in;
+            animation-delay: 0s;
+            z-index: 0;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Ship deck lines effect */
+        form > div::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--ocean-light) 0px,
+                var(--ocean-light) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            opacity: 0.3;
+        }
+        
+        /* Compass rose decoration */
+        h1::before {
+            content: '🧭';
+            position: absolute;
+            left: -45px;
+            top: 0;
+            font-size: 0.8em;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Lighthouse beam effect */
+        .container::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            width: 2px;
+            height: 200%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(255, 213, 79, 0.3) 50%,
+                transparent 100%
+            );
+            animation: lighthouse 5s ease-in-out infinite;
+            transform-origin: center;
+        }
+        
+        @keyframes lighthouse {
+            0%, 100% { transform: translateX(-50%) rotate(-30deg); opacity: 0; }
+            50% { transform: translateX(-50%) rotate(30deg); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Titanic Survival Prediction System</h1>
+        <p style="text-align: center; color: #006064; margin-bottom: 20px; font-size: 0.9em;">
+            <em>🚢 Educational ML Project - Predicting passenger survival based on 5 key features</em>
+        </p>
+        <form method="POST">
+            <div>
+                <label for="pclass">Passenger Class (Ticket Class):</label>
+                <select id="pclass" name="pclass" required>
+                    <option value="1">1st Class (Upper Class)</option>
+                    <option value="2">2nd Class (Middle Class)</option>
+                    <option value="3">3rd Class (Lower Class)</option>
+                </select>
+            </div>
+            <div>
+                <label for="sex">Passenger Gender (Sex):</label>
+                <select id="sex" name="sex" required>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            <div>
+                <label for="age">Passenger Age (Years):</label>
+                <input type="number" id="age" name="age" min="1" max="100" step="0.5" required placeholder="e.g., 29">
+            </div>
+            <div>
+                <label for="fare">Ticket Fare (British Pounds £):</label>
+                <input type="number" id="fare" name="fare" min="0" step="0.01" required placeholder="e.g., 32.5">
+            </div>
+            <div>
+                <label for="embarked">Port of Embarkation (Where Boarded):</label>
+                <select id="embarked" name="embarked" required>
+                    <option value="S">Southampton (S)</option>
+                    <option value="C">Cherbourg (C)</option>
+                    <option value="Q">Queenstown (Q)</option>
+                </select>
+            </div>
+            <button type="submit">Predict Survival Outcome</button>
+        </form>
+
+        {% if prediction %}
+            {% if prediction == 'Survived' %}
+                <div class="result survived">
+                    Survival Prediction: {{ prediction }} ✓
+                </div>
+            {% elif prediction == 'Did Not Survive' %}
+                <div class="result died">
+                    Survival Prediction: {{ prediction }}
+                </div>
+            {% else %}
+                 <div class="result error">
+                    {{ prediction }}
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>

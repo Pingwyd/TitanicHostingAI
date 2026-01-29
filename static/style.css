@@ -1,0 +1,393 @@
+/* ========================================
+   TITANIC SURVIVAL PREDICTION SYSTEM
+   Nautical & Ocean Theme - Blue/Navy
+   ======================================== */
+
+:root {
+    --ocean-deep: #01579b;
+    --ocean-medium: #0277bd;
+    --ocean-light: #039be5;
+    --wave-color: #4fc3f7;
+    --ship-gold: #ffd54f;
+    --background-gradient-start: #e0f7fa;
+    --background-gradient-end: #b2ebf2;
+    --text-dark: #006064;
+    --text-light: #00838f;
+    --success-color: #00897b;
+    --danger-color: #c62828;
+    --card-shadow: 0 12px 40px rgba(1, 87, 155, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, var(--background-gradient-start) 0%, var(--background-gradient-end) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated water waves */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    z-index: 0;
+}
+
+body::before {
+    background: radial-gradient(circle, rgba(79, 195, 247, 0.1) 0%, transparent 50%);
+    animation: wave 20s linear infinite;
+}
+
+body::after {
+    background: radial-gradient(circle, rgba(3, 155, 229, 0.08) 0%, transparent 60%);
+    animation: wave 25s linear infinite reverse;
+}
+
+@keyframes wave {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: var(--card-shadow);
+    width: 100%;
+    max-width: 580px;
+    border: 3px solid rgba(1, 87, 155, 0.15);
+    animation: shipSail 0.8s ease-out;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes shipSail {
+    from {
+        opacity: 0;
+        transform: translateY(60px) rotate(-2deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+.container::before {
+    content: '⚓';
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    font-size: 3em;
+    opacity: 0.15;
+    animation: anchor 3s ease-in-out infinite;
+}
+
+@keyframes anchor {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(10deg); }
+}
+
+h1 {
+    text-align: center;
+    color: var(--ocean-deep);
+    margin-bottom: 15px;
+    font-size: 2.4em;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--ocean-deep), var(--ocean-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 3px 15px rgba(1, 87, 155, 0.2);
+    position: relative;
+}
+
+h1::after {
+    content: '🚢';
+    position: absolute;
+    right: -40px;
+    top: 0;
+    font-size: 0.8em;
+    filter: grayscale(0%);
+}
+
+.container > p {
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    font-size: 0.95em;
+    padding: 15px;
+    background: linear-gradient(135deg, rgba(224, 247, 250, 0.8) 0%, rgba(178, 235, 242, 0.6) 100%);
+    border-radius: 12px;
+    border: 2px solid var(--wave-color);
+    border-style: dashed;
+}
+
+form {
+    display: grid;
+    gap: 20px;
+}
+
+form > div {
+    background: linear-gradient(135deg, rgba(224, 247, 250, 0.5) 0%, rgba(178, 235, 242, 0.3) 100%);
+    padding: 18px;
+    border-radius: 16px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+form > div::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ocean-light), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+form > div:hover {
+    background: linear-gradient(135deg, rgba(224, 247, 250, 0.7) 0%, rgba(178, 235, 242, 0.5) 100%);
+    transform: translateX(8px);
+    border-color: var(--ocean-light);
+    box-shadow: 0 5px 15px rgba(1, 87, 155, 0.1);
+}
+
+label {
+    font-weight: 700;
+    color: var(--text-light);
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding-left: 28px;
+}
+
+label::before {
+    content: '⛵';
+    position: absolute;
+    left: 0;
+    font-size: 1.3em;
+    top: -2px;
+}
+
+input, select {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #b3e5fc;
+    border-radius: 14px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: white;
+    font-family: inherit;
+}
+
+input:focus, select:focus {
+    border-color: var(--ocean-medium);
+    box-shadow: 0 0 0 5px rgba(2, 119, 189, 0.12);
+    transform: translateY(-2px);
+}
+
+input:hover, select:hover {
+    border-color: var(--ocean-light);
+}
+
+input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2301579b' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    padding-right: 45px;
+}
+
+button {
+    background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-medium) 50%, var(--ocean-light) 100%);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 16px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 800;
+    margin-top: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 25px rgba(1, 87, 155, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '🌊';
+    position: absolute;
+    left: 25px;
+    font-size: 1.4em;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.7s, height 0.7s;
+}
+
+button:hover::after {
+    width: 500px;
+    height: 500px;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(1, 87, 155, 0.45);
+}
+
+button:active {
+    transform: translateY(-2px) scale(1);
+}
+
+.result {
+    margin-top: 35px;
+    padding: 28px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: 800;
+    animation: surfaceUp 0.6s ease-out;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+.result::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+@keyframes surfaceUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.survived {
+    background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);
+    color: var(--success-color);
+    border: 3px solid var(--success-color);
+}
+
+.survived::after {
+    content: '✓';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2em;
+    opacity: 0.2;
+}
+
+.died {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    color: var(--danger-color);
+    border: 3px solid var(--danger-color);
+}
+
+.died::after {
+    content: '✕';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2em;
+    opacity: 0.2;
+}
+
+.error {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    color: #e65100;
+    border: 3px solid #ff9800;
+}
+
+/* Responsive Design */
+@media (max-width: 650px) {
+    .container {
+        padding: 35px 25px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    h1::after {
+        font-size: 0.6em;
+        right: -30px;
+    }
+    
+    button {
+        font-size: 1em;
+        padding: 16px;
+    }
+}
+

@@ -1,0 +1,7 @@
+Name: OLAOYE PROSPER
+Matric Number: 23CG034124
+Machine Learning Algorithm Used: Logistic Regression
+Model Persistence Method Used: Joblib
+Live URL of the hosted application: https://TitanicHostingAI23CG034124/render
+GitHub Repository Link:https://github.com/Pingwyd/TitanicHostingAI
+
